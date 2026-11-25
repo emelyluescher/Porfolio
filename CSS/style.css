@@ -206,25 +206,14 @@ body.home-page {
 
 body.project-page:has(.site-header .about:hover) .project-copy,
 body.project-page:has(.site-header .about:focus-visible) .project-copy,
-body.project-page:has(.project-copy:target) .project-copy,
-body.about-page:has(.site-header .about:hover) .project-copy,
-body.about-page:has(.site-header .about:focus-visible) .project-copy,
-body.about-page:has(.project-copy:target) .project-copy {
+body.project-page:has(.project-copy:target) .project-copy {
     opacity: 1;
     visibility: visible;
 }
 
 body.project-page:has(.site-header .about:hover) .image-placeholder,
 body.project-page:has(.site-header .about:focus-visible) .image-placeholder,
-body.project-page:has(.project-copy:target) .image-placeholder,
-body.about-page:has(.site-header .about:hover) .about-video,
-body.about-page:has(.site-header .about:focus-visible) .about-video,
-body.about-page:has(.project-copy:target) .about-video { opacity: 0; }
-
-.about-video {
-    background: #eee6e3;
-    transition: opacity 180ms ease;
-}
+body.project-page:has(.project-copy:target) .image-placeholder { opacity: 0; }
 
 .image-placeholder span {
     padding: 0.6rem 0.8rem;
