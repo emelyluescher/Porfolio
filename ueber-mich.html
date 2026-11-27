@@ -9,15 +9,15 @@
 </head>
 <body class="project-page">
     <header class="site-header page-grid">
-        <a class="name" href="ueber-mich.html">E.L.</a>
-        <a class="about" href="#project-copy"><span>Text</span></a>
-        <a class="projects" href="index.html#projects"><span>Projects</span></a>
-        <a class="language" href="#language" aria-label="Sprache: Deutsch oder Englisch">DE/EN</a>
+        <a class="name" href="ueber-mich.html">Emely Lüscher</a>
+        <a class="projects" href="index.html#projects"><span>Projekte</span></a>
     </header>
 
-    <main class="page-grid project-viewer" aria-label="Über mich">
-        <button class="project-arrow previous" type="button" aria-label="Vorheriges Bild">←</button>
-        <figure class="project-image">
+    <main class="page-grid project-viewer image-body" aria-label="Über mich">
+        <a class="project-text" href="#project-copy">Text</a>
+        <p class="project-year">2026</p>
+        <p class="project-format">format<br>querformat 3:2</p>
+        <figure class="project-image" tabindex="0">
             <div class="project-slide image-placeholder is-active" role="img" aria-label="Platzhalter für das Über-mich-Bild">
                 <span>bildplatzhalter · querformat 3:2</span>
             </div>
@@ -26,13 +26,8 @@
                 <p>Ich heisse Emely Lüscher, bin 18 Jahre alt und besuche das fünfte Semester der Fachklasse Grafik in Luzern. Mich interessiert besonders, wie sich Ideen und Inhalte visuell vermitteln lassen. Ich finde, Grafik sollte nicht nur ästhetisch ansprechend sein, sondern auch einen Inhalt transportieren und etwas aussagen. Besonders gerne beschäftige ich mich mit Editorial Design und Typografie. Ich bin neugierig, probiere gerne Neues aus und arbeite gerne an Konzepten, bei denen ich mich intensiv mit einer Idee auseinandersetzen kann. Dabei arbeite ich genau und lege viel Wert auf Details.</p>
             </section>
         </figure>
-        <button class="project-arrow next" type="button" aria-label="Nächstes Bild">→</button>
+        <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
-
-    <footer class="page-grid site-footer">
-        <p class="project-format">format<br>querformat 3:2</p>
-        <p class="project-year">2026</p>
-    </footer>
     <script src="js/project-gallery.js" defer></script>
 </body>
 </html>
