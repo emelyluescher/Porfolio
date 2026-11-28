@@ -10,12 +10,19 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
     // Swiper übernimmt Ziehen, Tastatur und Mausrad für Galerien mit swiper-wrapper.
     if (swiperElement) {
         new Swiper(swiperElement, {
+            // Mit mehreren Bildern läuft die Galerie am Ende wieder von vorn.
+            loop: slides.length > 1,
+            // Eine Gruppe enthält genau eine Folie pro Wechsel.
+            slidesPerGroup: 1,
+            // Mausrad und Trackpad steuern die Galerie nur bei horizontalem Scrollen.
+            mousewheel: {
+                forceToAxis: true,
+                // Mehrere Scroll-Ereignisse derselben Geste lösen keinen schnellen Sprung aus.
+                thresholdTime: 700
+            },
             keyboard: {
                 enabled: true,
                 onlyInViewport: true
-            },
-            mousewheel: {
-                forceToAxis: true
             },
             pagination: {
                 el: pagination,

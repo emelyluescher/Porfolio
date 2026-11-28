@@ -6,6 +6,7 @@
     <meta name="description" content="Über Emely Lüscher, Grafikdesignerin in Ausbildung in Luzern.">
     <title>Über mich — E.L.</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="vendor/swiper-14.4.0/swiper-bundle.min.css">
 </head>
 <body class="project-page">
     <header class="site-header page-grid">
@@ -13,14 +14,20 @@
         <a class="projects" href="index.html#projects"><span>Projekte</span></a>
     </header>
 
-    <main class="page-grid project-viewer image-body" aria-label="Über mich">
+    <main class="page-grid project-viewer" aria-label="Über mich">
         <a class="project-text" href="#project-copy">Text</a>
         <p class="project-year">2026</p>
         <p class="project-format">format<br>querformat 3:2</p>
         <figure class="project-image" tabindex="0">
-            <div class="project-slide image-placeholder is-active" role="img" aria-label="Platzhalter für das Über-mich-Bild">
-                <span>bildplatzhalter · querformat 3:2</span>
+            <!-- SWIPER START -->
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide project-slide">
+                        <img class="image-placeholder" src="images/ueber-mich/portrait-schmetterlingsstuhl.png" alt="Porträt von Emely Lüscher im Schmetterlingsstuhl" width="1536" height="1024">
+                    </div>
+                </div>
             </div>
+            <!-- SWIPER END -->
             <section class="project-copy" id="project-copy">
                 <h1>über mich</h1>
                 <p>Ich heisse Emely Lüscher, bin 18 Jahre alt und besuche das fünfte Semester der Fachklasse Grafik in Luzern. Mich interessiert besonders, wie sich Ideen und Inhalte visuell vermitteln lassen. Ich finde, Grafik sollte nicht nur ästhetisch ansprechend sein, sondern auch einen Inhalt transportieren und etwas aussagen. Besonders gerne beschäftige ich mich mit Editorial Design und Typografie. Ich bin neugierig, probiere gerne Neues aus und arbeite gerne an Konzepten, bei denen ich mich intensiv mit einer Idee auseinandersetzen kann. Dabei arbeite ich genau und lege viel Wert auf Details.</p>
@@ -28,6 +35,7 @@
         </figure>
         <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
+    <script src="vendor/swiper-14.4.0/swiper-bundle.min.js" defer></script>
     <script src="js/project-gallery.js" defer></script>
 </body>
 </html>

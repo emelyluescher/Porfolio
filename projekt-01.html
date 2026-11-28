@@ -6,20 +6,31 @@
     <meta name="description" content="Projekt 01 im Portfolio von Emely Lüscher">
     <title>Projekt 01 — Emely Lüscher</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="vendor/swiper-14.4.0/swiper-bundle.min.css">
 </head>
-<body class="body">
+<body class="project-page">
     <header class="site-header page-grid">
         <a class="name" href="ueber-mich.html">Emely Lüscher</a>
         <a class="projects" href="index.html#projects"><span>Projekte</span></a>
     </header>
 
-    <main class="page-grid" aria-label="Projekt Corner Shops">
+    <main class="page-grid project-viewer" aria-label="Projekt Corner Shops">
         <a class="project-text" href="#project-copy">Text</a>
         <p class="project-year">2026</p>
         <p class="project-format">format<br>querformat 3:2</p>
         <figure class="project-image" tabindex="0">
-            <img class="project-slide is-active" src="images/projekt-01/bild-01.jpg" alt="Beschreibung des Bildes">
-            <img class="project-slide is-active" src="images/projekt-01/bild-02.jpg" alt="Beschreibung des Bildes">
+            <!-- SWIPER START -->
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide project-slide">
+                        <img class="image-placeholder" src="images/projekt-01/bild-01.jpg" alt="Projektbild aus der Arbeit zu Corner Shops" width="2920" height="1947">
+                    </div>
+                    <div class="swiper-slide project-slide">
+                        <img class="image-placeholder" src="images/projekt-01/bild-02.jpg" alt="Weiteres Projektbild aus der Arbeit zu Corner Shops" width="2920" height="1947">
+                    </div>
+                </div>
+            </div>
+            <!-- SWIPER END -->
             <section class="project-copy" id="project-copy">
                 <h1>corner shops</h1>
                 <p>Während zwölf Tagen in London sammelte unser Jahrgang Bild- und Textmaterial rund um 20 Corner Shops. Ziel war es, den individuellen Charakter der einzelnen Shops und ihrer Umgebung einzufangen. Daraus entstand ein Editorial aus drei miteinander verbundenen Büchern: einem Porträtbuch, einem Textbuch und einem Bildband über die Corner Shops.</p>
@@ -27,6 +38,7 @@
         </figure>
         <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
+    <script src="vendor/swiper-14.4.0/swiper-bundle.min.js" defer></script>
     <script src="js/project-gallery.js" defer></script>
 </body>
 </html>

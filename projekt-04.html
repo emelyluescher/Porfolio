@@ -6,18 +6,27 @@
     <meta name="description" content="projekt 04 im Portfolio von E.L.">
     <title>projekt 04 — E.L.</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="vendor/swiper-14.4.0/swiper-bundle.min.css">
 </head>
 <body class="project-page">
     <header class="site-header page-grid">
         <a class="name" href="ueber-mich.html">Emely Lüscher</a>
         <a class="projects" href="index.html#projects"><span>Projekte</span></a>
     </header>
-    <main class="page-grid project-viewer image-body" aria-label="Projekt 04">
+    <main class="page-grid project-viewer" aria-label="Projekt 04">
         <a class="project-text" href="#project-copy">Text</a>
         <p class="project-year">2026</p>
         <p class="project-format">format<br>querformat 3:2</p>
         <figure class="project-image" tabindex="0">
-            <div class="project-slide image-placeholder is-active" role="img" aria-label="Platzhalter für das Projektbild"><span>bildplatzhalter · querformat 3:2</span></div>
+            <!-- SWIPER START -->
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide project-slide">
+                        <div class="image-placeholder" role="img" aria-label="Platzhalter für das Projektbild"><span>bildplatzhalter · querformat 3:2</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- SWIPER END -->
             <section class="project-copy" id="project-copy">
                 <h1>projekt 04</h1>
                 <p>Projektbeschreibung 04 folgt. Ergänze hier den individuellen Text zu Idee, Prozess und Ergebnis.</p>
@@ -25,6 +34,7 @@
         </figure>
         <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
+    <script src="vendor/swiper-14.4.0/swiper-bundle.min.js" defer></script>
     <script src="js/project-gallery.js" defer></script>
 </body>
 </html>
