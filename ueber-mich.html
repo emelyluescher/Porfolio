@@ -5,10 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Über Emely Lüscher, Grafikdesignerin in Ausbildung in Luzern.">
     <title>Über mich — E.L.</title>
+    <link rel="preload" href="css/slussen-mono-light.otf" as="font" type="font/otf" crossorigin>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="vendor/swiper-14.4.0/swiper-bundle.min.css">
 </head>
 <body class="project-page">
+    <div class="loading-screen" role="status" aria-live="polite" aria-atomic="true">
+        <div class="loading-screen__content">
+            <p class="loading-screen__text">&gt; loading emelyluescher</p>
+            <progress class="loading-screen__track" max="100" value="0" aria-label="Geschätzter Ladefortschritt"></progress>
+            <p class="loading-screen__percent">ca. 0%</p>
+        </div>
+    </div>
     <header class="site-header page-grid">
         <a class="name" href="ueber-mich.html">Emely Lüscher</a>
         <a class="projects" href="index.html#projects"><span>Projekte</span></a>
@@ -16,7 +24,7 @@
 
     <main class="page-grid project-viewer" aria-label="Über mich">
         <a class="project-text" href="#project-copy">Text</a>
-        <p class="project-year">2026</p>
+        <a class="project-year contact-link" href="mailto:emely_luescher@sluz.ch"><span class="contact-link__label">Contact</span><span class="contact-link__email">emely_luescher@sluz.ch</span></a>
         <p class="project-format">format<br>querformat 3:2</p>
         <figure class="project-image" tabindex="0">
             <!-- SWIPER START -->
@@ -33,9 +41,11 @@
                 <p>Ich heisse Emely Lüscher, bin 18 Jahre alt und besuche das fünfte Semester der Fachklasse Grafik in Luzern. Mich interessiert besonders, wie sich Ideen und Inhalte visuell vermitteln lassen. Ich finde, Grafik sollte nicht nur ästhetisch ansprechend sein, sondern auch einen Inhalt transportieren und etwas aussagen. Besonders gerne beschäftige ich mich mit Editorial Design und Typografie. Ich bin neugierig, probiere gerne Neues aus und arbeite gerne an Konzepten, bei denen ich mich intensiv mit einer Idee auseinandersetzen kann. Dabei arbeite ich genau und lege viel Wert auf Details.</p>
             </section>
         </figure>
+        <nav class="slide-indicators" aria-label="Direkt zu einem Bild springen"></nav>
         <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
     <script src="vendor/swiper-14.4.0/swiper-bundle.min.js" defer></script>
     <script src="js/project-gallery.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

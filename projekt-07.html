@@ -5,10 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="projekt 07 im Portfolio von E.L.">
     <title>projekt 07 — E.L.</title>
+    <link rel="preload" href="css/slussen-mono-light.otf" as="font" type="font/otf" crossorigin>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="vendor/swiper-14.4.0/swiper-bundle.min.css">
 </head>
 <body class="project-page">
+    <div class="loading-screen" role="status" aria-live="polite" aria-atomic="true">
+        <div class="loading-screen__content">
+            <p class="loading-screen__text">&gt; loading emelyluescher</p>
+            <progress class="loading-screen__track" max="100" value="0" aria-label="Geschätzter Ladefortschritt"></progress>
+            <p class="loading-screen__percent">ca. 0%</p>
+        </div>
+    </div>
     <header class="site-header page-grid">
         <a class="name" href="ueber-mich.html">Emely Lüscher</a>
         <a class="projects" href="index.html#projects"><span>Projekte</span></a>
@@ -32,9 +40,11 @@
                 <p>Projektbeschreibung 07 folgt. Ergänze hier den individuellen Text zu Idee, Prozess und Ergebnis.</p>
             </section>
         </figure>
+        <nav class="slide-indicators" aria-label="Direkt zu einem Bild springen"></nav>
         <nav class="slide-pagination" aria-label="Bildauswahl"></nav>
     </main>
     <script src="vendor/swiper-14.4.0/swiper-bundle.min.js" defer></script>
     <script src="js/project-gallery.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

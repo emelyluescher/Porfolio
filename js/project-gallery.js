@@ -4,22 +4,34 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
     const slideContainer = swiperElement || gallery;
     const slides = Array.from(slideContainer.querySelectorAll(".project-slide"));
     const pagination = viewer.querySelector(".slide-pagination");
+    const indicators = viewer.querySelector(".slide-indicators");
 
     if (slides.length === 0 || !pagination) return;
 
-    // Swiper übernimmt Ziehen, Tastatur und Mausrad für Galerien mit swiper-wrapper.
+    // Swiper steuert Ziehen, Tastatur und horizontales Scrollen.
     if (swiperElement) {
-        new Swiper(swiperElement, {
+        let indicatorButtons = [];
+
+        // Punkte geben eine zusätzliche Übersicht und springen direkt zum Bild.
+        if (indicators && slides.length > 1) {
+            indicatorButtons = slides.map((_, index) => {
+                const button = document.createElement("button");
+                button.className = "slide-indicators__button";
+                button.type = "button";
+                button.setAttribute("aria-label", `Bild ${index + 1} von ${slides.length} anzeigen`);
+                button.addEventListener("click", () => swiper.slideToLoop(index));
+                indicators.append(button);
+                return button;
+            });
+        } else if (indicators) {
+            indicators.hidden = true;
+        }
+
+        const swiper = new Swiper(swiperElement, {
             // Mit mehreren Bildern läuft die Galerie am Ende wieder von vorn.
             loop: slides.length > 1,
             // Eine Gruppe enthält genau eine Folie pro Wechsel.
             slidesPerGroup: 1,
-            // Mausrad und Trackpad steuern die Galerie nur bei horizontalem Scrollen.
-            mousewheel: {
-                forceToAxis: true,
-                // Mehrere Scroll-Ereignisse derselben Geste lösen keinen schnellen Sprung aus.
-                thresholdTime: 700
-            },
             keyboard: {
                 enabled: true,
                 onlyInViewport: true
@@ -29,8 +41,43 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                 type: "fraction",
                 renderFraction: (currentClass, totalClass) =>
                     `<span class="${currentClass}"></span>/<span class="${totalClass}"></span>`
+            },
+            on: {
+                slideChange(swiper) {
+                    indicatorButtons.forEach((button, index) => {
+                        button.setAttribute("aria-current", String(index === swiper.realIndex));
+                    });
+                }
             }
         });
+
+        // Trackpad-Swipes senden mehrere Ereignisse; sie sollen zusammen nur ein Bild wechseln.
+        let wheelGestureLocked = false;
+        let wheelResetTimer;
+
+        swiperElement.addEventListener("wheel", (event) => {
+            const horizontal = Math.abs(event.deltaX) > 0
+                && Math.abs(event.deltaX) >= Math.abs(event.deltaY) * 0.5;
+            if (!horizontal) return;
+
+            event.preventDefault();
+
+            if (!wheelGestureLocked) {
+                wheelGestureLocked = true;
+                if (event.deltaX > 0) swiper.slideNext();
+                else swiper.slidePrev();
+            }
+
+            // Die nächste Geste ist erlaubt, sobald 80 ms lang kein Scrollereignis kam.
+            window.clearTimeout(wheelResetTimer);
+            wheelResetTimer = window.setTimeout(() => {
+                wheelGestureLocked = false;
+            }, 80);
+        }, { passive: false });
+
+        if (indicatorButtons.length > 0) {
+            indicatorButtons[swiper.realIndex].setAttribute("aria-current", "true");
+        }
         return;
     }
 
