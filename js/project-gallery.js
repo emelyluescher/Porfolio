@@ -18,7 +18,7 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                 const button = document.createElement("button");
                 button.className = "slide-indicators__button";
                 button.type = "button";
-                button.setAttribute("aria-label", `Bild ${index + 1} von ${slides.length} anzeigen`);
+                button.setAttribute("aria-label", `Show image ${index + 1} of ${slides.length}`);
                 button.addEventListener("click", () => swiper.slideToLoop(index));
                 indicators.append(button);
                 return button;
@@ -46,6 +46,22 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                 slideChange(swiper) {
                     indicatorButtons.forEach((button, index) => {
                         button.setAttribute("aria-current", String(index === swiper.realIndex));
+                    });
+                },
+
+                slideChangeTransitionEnd(swiper) {
+                    const activeSlide = swiper.slides[swiper.activeIndex];
+
+                    // Ein Video soll nicht weiterlaufen, wenn zu einem anderen Bild gewechselt wird.
+                    swiper.slides.forEach((slide) => {
+                        const video = slide.querySelector("video");
+                        if (!video) return;
+
+                        if (slide === activeSlide) {
+                            video.play().catch(() => {});
+                        } else {
+                            video.pause();
+                        }
                     });
                 }
             }
@@ -89,7 +105,7 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
         button.className = "slide-number";
         button.type = "button";
         button.textContent = String(index + 1);
-        button.setAttribute("aria-label", `Bild ${index + 1} anzeigen`);
+        button.setAttribute("aria-label", `Show image ${index + 1}`);
         button.addEventListener("click", () => showSlide(index));
         pagination.append(button);
         return button;
