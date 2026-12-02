@@ -4,29 +4,11 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
     const slideContainer = swiperElement || gallery;
     const slides = Array.from(slideContainer.querySelectorAll(".project-slide"));
     const pagination = viewer.querySelector(".slide-pagination");
-    const indicators = viewer.querySelector(".slide-indicators");
 
     if (slides.length === 0 || !pagination) return;
 
-    // Swiper steuert Ziehen, Tastatur und horizontales Scrollen.
+    // Swiper steuert Ziehen und Tastatur; die Pfeilbereiche kommen aus diesem Skript.
     if (swiperElement) {
-        let indicatorButtons = [];
-
-        // Punkte geben eine zusätzliche Übersicht und springen direkt zum Bild.
-        if (indicators && slides.length > 1) {
-            indicatorButtons = slides.map((_, index) => {
-                const button = document.createElement("button");
-                button.className = "slide-indicators__button";
-                button.type = "button";
-                button.setAttribute("aria-label", `Show image ${index + 1} of ${slides.length}`);
-                button.addEventListener("click", () => swiper.slideToLoop(index));
-                indicators.append(button);
-                return button;
-            });
-        } else if (indicators) {
-            indicators.hidden = true;
-        }
-
         const swiper = new Swiper(swiperElement, {
             // Mit mehreren Bildern läuft die Galerie am Ende wieder von vorn.
             loop: slides.length > 1,
@@ -43,12 +25,6 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                     `<span class="${currentClass}"></span>/<span class="${totalClass}"></span>`
             },
             on: {
-                slideChange(swiper) {
-                    indicatorButtons.forEach((button, index) => {
-                        button.setAttribute("aria-current", String(index === swiper.realIndex));
-                    });
-                },
-
                 slideChangeTransitionEnd(swiper) {
                     const activeSlide = swiper.slides[swiper.activeIndex];
 
@@ -67,33 +43,63 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
             }
         });
 
-        // Trackpad-Swipes senden mehrere Ereignisse; sie sollen zusammen nur ein Bild wechseln.
-        let wheelGestureLocked = false;
-        let wheelResetTimer;
+        if (slides.length > 1) {
+            // Der Klickbereich lässt oben und unten Platz für die Angaben neben dem Bild.
+            const getDirection = (event) => {
+                const imageBounds = gallery.getBoundingClientRect();
+                const freeEdge = imageBounds.height * 0.08;
+                if (event.clientY < imageBounds.top + freeEdge
+                    || event.clientY > imageBounds.bottom - freeEdge) return 0;
+                return event.clientX < window.innerWidth / 2 ? -1 : 1;
+            };
 
-        swiperElement.addEventListener("wheel", (event) => {
-            const horizontal = Math.abs(event.deltaX) > 0
-                && Math.abs(event.deltaX) >= Math.abs(event.deltaY) * 0.5;
-            if (!horizontal) return;
+            const cursor = document.createElement("span");
+            cursor.className = "gallery-cursor";
+            cursor.setAttribute("aria-hidden", "true");
+            document.body.append(cursor);
 
-            event.preventDefault();
+            const hideCursor = () => {
+                document.body.classList.remove("has-gallery-cursor");
+            };
 
-            if (!wheelGestureLocked) {
-                wheelGestureLocked = true;
-                if (event.deltaX > 0) swiper.slideNext();
-                else swiper.slidePrev();
-            }
+            document.addEventListener("pointermove", (event) => {
+                if (event.pointerType !== "mouse") {
+                    hideCursor();
+                    return;
+                }
 
-            // Die nächste Geste ist erlaubt, sobald 80 ms lang kein Scrollereignis kam.
-            window.clearTimeout(wheelResetTimer);
-            wheelResetTimer = window.setTimeout(() => {
-                wheelGestureLocked = false;
-            }, 80);
-        }, { passive: false });
+                const direction = getDirection(event);
+                if (!direction) {
+                    hideCursor();
+                    return;
+                }
 
-        if (indicatorButtons.length > 0) {
-            indicatorButtons[swiper.realIndex].setAttribute("aria-current", "true");
+                cursor.textContent = direction < 0 ? "←" : "→";
+                cursor.style.left = `${event.clientX}px`;
+                cursor.style.top = `${event.clientY}px`;
+                document.body.classList.add("has-gallery-cursor");
+            }, { passive: true });
+
+            document.addEventListener("pointerout", (event) => {
+                if (!event.relatedTarget) hideCursor();
+            });
+            window.addEventListener("blur", hideCursor);
+
+            // Klicks wechseln das Bild; Wischgesten bleiben Swipers eigene Bedienung.
+            document.addEventListener("click", (event) => {
+                if (event.defaultPrevented || event.detail === 0) return;
+
+                const target = event.target instanceof Element ? event.target : null;
+                if (target?.closest("a, button, input, textarea, select, .project-copy, .project-text, .project-format, .project-year, .slide-pagination, .site-header, .site-footer")) return;
+
+                const direction = getDirection(event);
+                if (!direction) return;
+
+                if (direction < 0) swiper.slidePrev();
+                else swiper.slideNext();
+            });
         }
+
         return;
     }
 
