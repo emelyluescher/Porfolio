@@ -14,6 +14,8 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
             loop: slides.length > 1,
             // Eine Gruppe enthält genau eine Folie pro Wechsel.
             slidesPerGroup: 1,
+            // 400 ms hält den Wechsel flüssig und lässt ihn zügiger enden.
+            speed: 400,
             keyboard: {
                 enabled: true,
                 onlyInViewport: true
@@ -44,6 +46,48 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
         });
 
         if (slides.length > 1) {
+            let advanceTimer;
+            let userInteracted = false;
+            let hintMessage;
+
+            const stopAutomaticAdvance = () => {
+                userInteracted = true;
+                window.clearTimeout(advanceTimer);
+                hintMessage?.remove();
+                hintMessage = null;
+            };
+
+            // Klicks und Touchbedienung stoppen den Timer und entfernen den Hinweis.
+            window.addEventListener("pointerdown", stopAutomaticAdvance, { once: true });
+            swiper.on("touchStart", stopAutomaticAdvance);
+            document.addEventListener("click", stopAutomaticAdvance, { once: true });
+
+            // Jede Tastatureingabe stoppt den Timer und blendet den Hinweis aus.
+            window.addEventListener("keydown", () => {
+                stopAutomaticAdvance();
+            });
+
+            // Erst nach dem Laden der Inhaltsseite startet die zweisekündige Wartezeit.
+            const scheduleImageAdvance = () => {
+                if (userInteracted) return;
+
+                advanceTimer = window.setTimeout(() => {
+                    if (userInteracted) return;
+
+                    hintMessage = document.createElement("div");
+                    hintMessage.className = "gallery-hint";
+                    hintMessage.setAttribute("role", "status");
+                    hintMessage.setAttribute("aria-live", "polite");
+                    hintMessage.textContent = "Click left or right!";
+                    gallery.append(hintMessage);
+
+                    // Der automatische Wechsel und der Hinweis starten gleichzeitig.
+                    swiper.slideNext();
+                }, 2000);
+            };
+            if (document.readyState === "complete") scheduleImageAdvance();
+            else window.addEventListener("load", scheduleImageAdvance, { once: true });
+
             // Der Klickbereich lässt oben und unten Platz für die Angaben neben dem Bild.
             const getDirection = (event) => {
                 const imageBounds = gallery.getBoundingClientRect();
@@ -58,9 +102,7 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
             cursor.setAttribute("aria-hidden", "true");
             document.body.append(cursor);
 
-            const hideCursor = () => {
-                document.body.classList.remove("has-gallery-cursor");
-            };
+            const hideCursor = () => document.body.classList.remove("has-gallery-cursor");
 
             document.addEventListener("pointermove", (event) => {
                 if (event.pointerType !== "mouse") {
@@ -95,6 +137,7 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                 const direction = getDirection(event);
                 if (!direction) return;
 
+                stopAutomaticAdvance();
                 if (direction < 0) swiper.slidePrev();
                 else swiper.slideNext();
             });

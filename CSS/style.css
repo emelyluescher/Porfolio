@@ -224,7 +224,8 @@ html, body {
 
 .project-card:focus-visible { outline: none; }
 
-body.has-gallery-cursor { cursor: none; }
+body.has-gallery-cursor,
+body.has-gallery-cursor * { cursor: none !important; }
 
 .gallery-cursor {
     position: fixed;
@@ -239,6 +240,21 @@ body.has-gallery-cursor { cursor: none; }
 }
 
 body.has-gallery-cursor .gallery-cursor { display: block; }
+
+.gallery-hint {
+    position: absolute;
+    top: calc(100% + var(--column-gap));
+    left: 50%;
+    z-index: 900;
+    width: max-content;
+    max-width: calc(100vw - var(--page-gutter) - var(--page-gutter));
+    color: var(--ink);
+    font-size: var(--schriftgroesse);
+    font-weight: inherit;
+    text-align: center;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
 
 /* Bei Tastaturbedienung soll nur die fokussierte Karte aktiv bleiben. */
 body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) {
@@ -290,6 +306,8 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
 .tone-6 { background: #f2e9e7; }
 
 .project-image {
+    position: relative;
+    --swiper-wrapper-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     grid-column: 3 / -3;
     grid-row: 1 / span 1;
     width: 100%;
