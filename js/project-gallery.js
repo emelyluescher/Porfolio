@@ -78,7 +78,7 @@ document.querySelectorAll(".project-viewer").forEach((viewer) => {
                     hintMessage.className = "gallery-hint";
                     hintMessage.setAttribute("role", "status");
                     hintMessage.setAttribute("aria-live", "polite");
-                    hintMessage.textContent = "Click left or right!";
+                    hintMessage.textContent = "Click left or right";
                     gallery.append(hintMessage);
 
                     // Der automatische Wechsel und der Hinweis starten gleichzeitig.

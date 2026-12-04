@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Slussen Mono";
-    src: url("../css/slussen-mono-light.otf") format("opentype");
+    src: url("../css/slussen-mono-light.woff") format("woff");
     font-weight: 300;
     font-style: normal;
 }
@@ -16,6 +16,8 @@
     --footer-height: 5.5rem;
     --font-primary: "Slussen Mono", sans-serif;
     --schriftgroesse: clamp(0.75rem, 0.9vw, 0.875rem);
+    /* Hover-Elemente reagieren direkt und gleiten zum Schluss sanft aus. */
+    --hover-transition: 220ms ease-out;
     /* Maximale Rahmenbreite für 3:2 innerhalb der verfügbaren Fensterhöhe. */
     --project-frame-limit: calc((100svh - var(--header-height) - var(--page-gutter) - var(--page-gutter) - 2rem) * 1.5);
 }
@@ -131,6 +133,9 @@ html, body {
 .project-viewer {
     position: relative;
     min-height: 0;
+    /* Die Seitenspalten reservieren Platz für die Angaben neben dem Bild. */
+    --project-side-width: min(24%, 14ch);
+    grid-template-columns: var(--project-side-width) minmax(0, 1fr) var(--project-side-width);
     grid-template-rows: max-content;
     align-items: center;
     align-content: center;
@@ -146,7 +151,7 @@ html, body {
 }
 
 .project-text {
-    grid-column: 1 / -3;
+    grid-column: 1;
     grid-row: 1 / span 1;
     align-self: start;
     justify-self: start;
@@ -156,17 +161,18 @@ html, body {
 }
 
 .project-format {
-    grid-column: 1 / span 2;
+    grid-column: 1;
     grid-row: 1 / span 1;
     align-self: end;
     justify-self: start;
     margin: 0;
+    overflow-wrap: anywhere;
     cursor: default;
 }
 
 .project-viewer > .slide-pagination {
     position: static;
-    grid-column: -2 / -1;
+    grid-column: 3;
     align-self: end;
     justify-self: end;
     display: flex;
@@ -209,7 +215,7 @@ html, body {
     height: 100%;
     object-fit: cover;
     transform-origin: center center;
-    transition: transform 280ms ease;
+    transition: transform var(--hover-transition);
 }
 
 .project-card:hover img,
@@ -285,7 +291,7 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
     text-align: center;
     line-height: 1.2;
     opacity: 0;
-    transition: bottom 280ms ease, opacity 280ms ease;
+    transition: bottom var(--hover-transition), opacity var(--hover-transition);
 }
 
 .project-card:hover .project-title,
@@ -308,9 +314,10 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
 .project-image {
     position: relative;
     --swiper-wrapper-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    grid-column: 3 / -3;
+    grid-column: 2;
     grid-row: 1 / span 1;
-    width: 100%;
+    width: min(100%, var(--project-frame-limit));
+    aspect-ratio: 3 / 2;
     display: grid;
     margin: 0;
     justify-self: center;
@@ -320,11 +327,6 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
 .project-image.project-image--portrait {
     width: min(44.444%, calc(var(--project-frame-limit) * 4 / 9));
     aspect-ratio: 2 / 3;
-}
-
-.project-image.project-image--landscape {
-    width: min(100%, var(--project-frame-limit));
-    aspect-ratio: 3 / 2;
 }
 
 /* Die Folie darf ihre Bildhöhe aus dem Bildverhältnis berechnen. */
@@ -361,7 +363,9 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
 }
 
 .project-copy {
-    grid-area: 1 / 1;
+    /* Der Beschreibungstext scrollt innerhalb des Bildrahmens. */
+    position: absolute;
+    inset: 0;
     width: 100%;
     z-index: 2;
     display: flex;
@@ -383,6 +387,14 @@ body:has(.project-card:focus-visible) .project-card:hover:not(:focus-visible) .p
 .project-copy h1 { margin: 0; font-size: inherit; font-weight: 400; }
 .project-copy p { margin: 0; }
 
+/* Das Textfeld des Hochformats reicht auf den gleichen Querformat-Rahmen aus. */
+.project-image--portrait .project-copy {
+    left: 50%;
+    width: 225%;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
 body.project-page:has(.project-text:hover) .project-copy {
     opacity: 1;
     visibility: visible;
@@ -403,7 +415,7 @@ body.project-page:has(.project-text:hover) .project-copy {
 }
 
 .project-year {
-    grid-column: -1 / -3;
+    grid-column: 3;
     grid-row: 1 / span 1;
     justify-self: end;
     align-self: start;
@@ -414,7 +426,7 @@ body.project-page:has(.project-text:hover) .project-copy {
 .contact-link {
     color: inherit;
     text-decoration: none;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     transition: opacity 180ms ease;
 }
 
@@ -430,11 +442,6 @@ body.project-page:has(.project-text:hover) .project-copy {
     :root {
         --header-height: 5rem;
         --footer-height: 5rem;
-    }
-
-    .project-image {
-        grid-column: 2 / -2;
-        width: min(100%, var(--project-frame-limit));
     }
 
     .project-copy {
